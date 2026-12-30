@@ -1,8 +1,8 @@
-#[cfg(feature = "color")]
-use colored::Colorize;
 use serde::{Deserialize, Serialize};
 use std::path::PathBuf;
 use std::{fmt, usize};
+#[cfg(feature = "color")]
+use yansi::Paint;
 
 #[cfg(feature = "elf")]
 use checksec::elf;

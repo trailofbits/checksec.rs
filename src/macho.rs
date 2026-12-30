@@ -1,6 +1,6 @@
 //! Implements checksec for `MachO` binaries
 #[cfg(feature = "color")]
-use colored::Colorize;
+use yansi::Paint;
 use goblin::mach::load_command::CommandVariant;
 use goblin::mach::MachO;
 use serde::{Deserialize, Serialize};
