@@ -1,6 +1,6 @@
 //! Implements checksec for ELF binaries
 #[cfg(feature = "color")]
-use colored::Colorize;
+use yansi::Paint;
 #[cfg(target_os = "linux")]
 use either::Either;
 use std::ops::Deref;
@@ -51,8 +51,8 @@ impl fmt::Display for SymbolCount {
             f,
             "{:<5}",
             match self.count {
-                0 => format!("{}", self.count).green(),
-                _ => format!("{}", self.count).red(),
+                0 => self.count.green(),
+                _ => self.count.red(),
             }
         )
     }
@@ -289,7 +289,7 @@ impl CheckSecResults {
 
 impl fmt::Display for CheckSecResults {
     #[cfg(not(feature = "color"))]
-    /// Colorized human readable format output
+    /// Human-readable output without terminal styles
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         write!(
             f,
@@ -307,7 +307,7 @@ impl fmt::Display for CheckSecResults {
             self.relro,
             self.rpath,
             self.runpath,
-            self.symbols
+            self.symbol_count
         )
     }
     #[cfg(feature = "color")]

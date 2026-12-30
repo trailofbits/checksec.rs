@@ -1,6 +1,6 @@
 //! Implements shared functionalities between elf/macho modules
 #[cfg(feature = "color")]
-use colored::Colorize;
+use yansi::Paint;
 use serde::{Deserialize, Serialize};
 use std::fmt;
 use std::ops::Deref;
